@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alur Lengkap Penyusunan SLHD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #1b4332;
+            --secondary-green: #2d6a4f;
+            --light-green: #d8f3dc;
+            --accent-gold: #d4a373;
+            --text-dark: #1f2937;
+            --bg-light: #f0fdf4;
+            --white: #ffffff;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* HERO SECTION */
+        header {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.2);
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=');
+            opacity: 0.3;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* CONTAINER & TIMELINE */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            position: relative;
+        }
+
+        /* The vertical line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-green);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+            z-index: 0;
+        }
+
+        /* STEP CARDS */
+        .step {
+            padding: 10px 50px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 60px;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        /* Timeline Dot */
+        .step::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: var(--white);
+            border: 5px solid var(--accent-gold);
+            top: 30px;
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 5px rgba(212, 163, 115, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .right::after { left: -16px; }
+
+        .step:hover::after {
+            background-color: var(--accent-gold);
+            transform: scale(1.2);
+        }
+
+        /* Card Content Styling */
+        .content {
+            padding: 40px;
+            background-color: var(--white);
+            position: relative;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border-top: 6px solid var(--secondary-green);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Step Number Badge */
+        .step-number {
+            position: absolute;
+            top: -25px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 5px 10px rgba(27, 67, 50, 0.3);
+            border: 3px solid var(--white);
+        }
+
+        .left .step-number { right: 20px; }
+        .right .step-number { left: 20px; }
+
+        .content h2 {
+            color: var(--primary-green);
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        
+        .content h2 i { color: var(--accent-gold); }
+
+        /* --- SUB-COMPONENT STYLES --- */
+
+        /* 1. TEAM GRID */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+        .team-item {
+            background: #f8fafc;
+            padding: 15px 10px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .team-item i { font-size: 1.8rem; color: var(--secondary-green); margin-bottom: 8px; display: block;}
+        .team-item span { font-weight: 600; font-size: 0.9rem; color: #475569; }
+
+        /* 2. MATRA GRID */
+        .matra-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .matra-item {
+            text-align: center;
+            font-size: 0.8rem;
+            background: var(--light-green);
+            padding: 10px;
+            border-radius: 8px;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+        .matra-item i { display: block; font-size: 1.4rem; margin-bottom: 5px; }
+
+        /* 3. PENGOLAHAN DATA STYLE */
+        .process-list {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed #0284c7;
+        }
+        .process-item {
+            text-align: center;
+            flex: 1;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0369a1;
+        }
+        .process-item i {
+            display: block; font-size: 1.4rem; margin-bottom: 5px; color: #0284c7;
+        }
+
+        /* 4. DPSIR FLOW */
+        .dpsir-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .dpsir-item { text-align: center; position: relative; width: 18%; }
+        .dpsir-circle {
+            width: 40px; height: 40px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: bold;
+        }
+        .dpsir-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #475569; }
+        
+        .matra-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .matra-badge {
+            background: white;
+            border: 1px solid var(--secondary-green);
+            color: var(--secondary-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* 5. PRIORITY & INNOVATION */
+        .priority-process {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 25px;
+            background: #fffbeb;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #fcd34d;
+        }
+        .p-step {
+            text-align: center;
+            flex: 1;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .p-step i { 
+            display: block; font-size: 1.2rem; color: #d97706; margin-bottom: 5px; 
+            background: white; width: 30px; height: 30px; line-height: 30px; 
+            border-radius: 50%; margin: 0 auto 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .p-arrow { color: #d97706; font-size: 0.8rem; }
+
+        .innovation-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .inn-card {
+            background: #ecfdf5;
+            border: 1px dashed var(--secondary-green);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .inn-card h4 { font-size: 0.9rem; color: var(--secondary-green); margin-bottom: 5px; }
+        .inn-card p { font-size: 0.8rem; color: #4b5563; }
+
+        .smart-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            color: #0369a1;
+        }
+
+        /* 6. KESIMPULAN */
+        .conclusion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .conc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: #fff7ed;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ea580c;
+        }
+        .conc-icon {
+            background: white;
+            color: #ea580c;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .conc-text h4 { font-size: 1rem; color: #9a3412; margin-bottom: 2px; }
+        .conc-text p { font-size: 0.9rem; color: #4b5563; margin: 0;}
+
+        /* 7. BOOKS */
+        .books-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .book-item {
+            width: 30%;
+            background: var(--primary-green);
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 6px;
+            border-left: 8px solid #062c1b;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .book-item::after {
+            content: ''; position: absolute; top: 0; right: 0; 
+            border-top: 20px solid rgba(255,255,255,0.1); border-left: 20px solid transparent;
+        }
+        .book-item h4 { font-size: 0.9rem; margin: 10px 0 5px; }
+        .book-item span { font-size: 0.7rem; opacity: 0.8; display: block; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--primary-green);
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .step { width: 100%; padding-left: 75px; padding-right: 20px; margin-bottom: 40px;}
+            .step::after { left: 18px; }
+            .left::after, .right::after { left: 18px; }
+            .right { left: 0%; }
+            .step-number { left: -50px !important; right: auto !important; }
+            
+            .team-grid { grid-template-columns: 1fr; }
+            .matra-grid { grid-template-columns: repeat(2, 1fr); }
+            .dpsir-flow { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .dpsir-item { width: 45%; margin-bottom: 10px; }
+            .p-step i { width: 25px; height: 25px; line-height: 25px; font-size: 1rem; }
+            .innovation-split { grid-template-columns: 1fr; }
+            .books-wrapper { flex-direction: column; align-items: center; }
+            .book-item { width: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 4rem; margin-bottom: 15px;"><i class="fa-solid fa-seedling"></i></div>
+        <h1>Alur Penyusunan SLHD</h1>
+        <p>Pedoman Lengkap Penyusunan Dokumen Status Lingkungan Hidup Daerah</p>
+    </header>
+
+    <div class="container timeline">
+
+        <!-- STEP 1: PERSIAPAN -->
+        <div class="step left">
+            <div class="content">
+                <div class="step-number">1</div>
+                <h2><i class="fa-solid fa-users-gear"></i> Persiapan & Tim</h2>
+                <p style="margin-bottom: 20px; color: #555;">Pembentukan tim teknis melalui <strong>SK Kepala Daerah</strong> yang melibatkan unsur:</p>
+                <div class="team-grid">
+                    <div class="team-item">
+                        <i class="fa-solid fa-building-user"></i>
+                        <span>OPD Terkait</span>
+                    </div>
+                    <div class="team-item">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Akademisi</span>
+                    </div>
+                    <div class="team-item">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span>LSM / Masyarakat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: PENGUMPULAN DATA -->
+        <div class="step right">
+            <div class="content">
+                <div class="step-number">2</div>
+                <h2><i class="fa-solid fa-database"></i> Pengumpulan Data</h2>
+                <p style="margin-bottom: 20px; color: #555;">Inventarisasi data (Data Spasial & Non-Spasial):</p>
+                <div class="matra-grid">
+                    <div class="matra-item"><i class="fa-solid fa-tree"></i> Lahan</div>
+                    <div class="matra-item"><i class="fa-solid fa-droplet"></i> Air</div>
+                    <div class="matra-item"><i class="fa-solid fa-wind"></i> Udara</div>
+                    <div class="matra-item"><i class="fa-solid fa-paw"></i> Kehati</div>
+                    <div class="matra-item"><i class="fa-solid fa-trash-can"></i> Sampah</div>
+                    <div class="matra-item"><i class="fa-solid fa-temperature-arrow-up"></i> Iklim</div>
+                    <div class="matra-item"><i class="fa-solid fa-house-crack"></i> Bencana</div>
+                    <div class="matra-item"><i class="fa-solid fa-umbrella-beach"></i> Laut</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: PENGOLAHAN DATA (NEW) -->
+        <div class="step left">
+            <div class="content">
+                <div class="step-number">3</div>
+                <h2><i class="fa-solid fa-sliders"></i> Pengolahan Data</h2>
+                <p style="margin-bottom: 15px; color: #555;">Proses persiapan data sebelum analisis mendalam:</p>
+                <ul class="process-list">
+                    <li class="process-item">
+                        <i class="fa-solid fa-check-double"></i>
+                        Validasi Data
+                    </li>
+                    <li class="process-item">
+                        <i class="fa-solid fa-table"></i>
+                        Tabulasi
+                    </li>
+                    <li class="process-item">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        Olah Spasial
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- STEP 4: ANALISIS DPSIR (UPDATED) -->
+        <div class="step right">
+            <div class="content">
+                <div class="step-number">4</div>
+                <h2><i class="fa-solid fa-chart-pie"></i> Analisis Isu LH</h2>
+                <p style="margin-bottom: 15px; color: #555;">Analisis Isu Lingkungan Hidup Daerah menggunakan metode <strong>DPSIR</strong>:</p>
+                
+                <div class="dpsir-flow">
+                    <div class="dpsir-item"><div class="dpsir-circle">D</div></div>
+                    <i class="fa-solid fa-arrow-right" style="color:#cbd5e1;"></i>
+                    <div class="dpsir-item"><div class="dpsir-circle">P</div></div>
+                    <i class="fa-solid fa-arrow-right" style="color:#cbd5e1;"></i>
+                    <div class="dpsir-item"><div class="dpsir-circle">S</div></div>
+                    <i class="fa-solid fa-arrow-right" style="color:#cbd5e1;"></i>
+                    <div class="dpsir-item"><div class="dpsir-circle">I</div></div>
+                    <i class="fa-solid fa-arrow-right" style="color:#cbd5e1;"></i>
+                    <div class="dpsir-item"><div class="dpsir-circle" style="background-color: var(--accent-gold);">R</div></div>
+                </div>
+
+                <p style="font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: #555;">Lingkup Analisis Sektoral:</p>
+                <div class="matra-list">
+                    <div class="matra-badge">Lahan</div>
+                    <div class="matra-badge">Kualitas Air</div>
+                    <div class="matra-badge">Kualitas Udara</div>
+                    <div class="matra-badge">Pengelolaan Kehati</div>
+                    <div class="matra-badge">Pengelolaan Sampah</div>
+                    <div class="matra-badge">Perubahan Iklim</div>
+                    <div class="matra-badge">Risiko Bencana</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 5: PRIORITAS & INOVASI (UPDATED) -->
+        <div class="step left">
+            <div class="content">
+                <div class="step-number">5</div>
+                <h2><i class="fa-solid fa-list-check"></i> Prioritas & Inovasi</h2>
+                
+                <h3 style="font-size: 0.95rem; color: #555; margin-bottom: 10px;">A. Analisis Isu Prioritas</h3>
+                <div class="priority-process">
+                    <div class="p-step">List Isu</div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-step">Penyaringan</div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-step" style="color: #d97706; font-weight: 800;">Penetapan Isu</div>
+                </div>
+
+                <h3 style="font-size: 0.95rem; color: #555; margin-top: 20px; margin-bottom: 5px;">B. Respon & Inovasi</h3>
+                <div class="smart-box">
+                    <strong><i class="fa-solid fa-crosshairs"></i> Metode SMART</strong><br>
+                    Specific, Measurable, Achievable, Relevant, Time-bound untuk perumusan respon.
+                </div>
+
+                <div class="innovation-split">
+                    <div class="inn-card">
+                        <h4>Kebijakan Baru</h4>
+                        <p>Regulasi & Produk Hukum</p>
+                    </div>
+                    <div class="inn-card">
+                        <h4>Kegiatan Teknis</h4>
+                        <p>Aksi Nyata & Teknologi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 6: KESIMPULAN & LANJUT (RENUMBERED) -->
+        <div class="step right">
+            <div class="content">
+                <div class="step-number">6</div>
+                <h2><i class="fa-solid fa-flag-checkered"></i> Kesimpulan & Lanjut</h2>
+                <div class="conclusion-list">
+                    <div class="conc-item">
+                        <div class="conc-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <div class="conc-text">
+                            <h4>Kesimpulan</h4>
+                            <p>Evaluasi kinerja pengelolaan lingkungan hidup secara menyeluruh.</p>
+                        </div>
+                    </div>
+                    <div class="conc-item">
+                        <div class="conc-icon"><i class="fa-solid fa-road"></i></div>
+                        <div class="conc-text">
+                            <h4>Rencana Tindak Lanjut</h4>
+                            <p>Rekomendasi strategis dan arahan perbaikan untuk tahun berikutnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 7: OUTPUT DOKUMEN (RENUMBERED) -->
+        <div class="step left">
+            <div class="content">
+                <div class="step-number">7</div>
+                <h2><i class="fa-solid fa-book-journal-whills"></i> Output Dokumen</h2>
+                <p style="margin-bottom: 20px; color: #555;">Dokumen akhir terdiri dari 3 buku utama:</p>
+                <div class="books-wrapper">
+                    <div class="book-item">
+                        <i class="fa-solid fa-file-contract fa-2x" style="margin-bottom:10px;"></i>
+                        <h4>BUKU I</h4>
+                        <span>Ringkasan Eksekutif</span>
+                    </div>
+                    <div class="book-item" style="background-color: var(--secondary-green);">
+                        <i class="fa-solid fa-book-open fa-2x" style="margin-bottom:10px;"></i>
+                        <h4>BUKU II</h4>
+                        <span>Laporan Utama SLHD</span>
+                    </div>
+                    <div class="book-item">
+                        <i class="fa-solid fa-table fa-2x" style="margin-bottom:10px;"></i>
+                        <h4>BUKU III</h4>
+                        <span>Lampiran Data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>Kementerian Lingkungan Hidup / Badan Pengendalian Lingkungan Hidup</strong></p>
+        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 10px;">&copy; 2024 Infografis Alur Penyusunan SLHD Terintegrasi</p>
+    </footer>
+
+</body>
+</html>
